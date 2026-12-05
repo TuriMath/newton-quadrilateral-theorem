@@ -418,11 +418,20 @@ lemma line_cross (E F P : Pl) (h : P ∈ line[ℝ, E, F]) :
   obtain ⟨a, ha⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.1 h
   rw [← ha, lineMap0, lineMap1]; ring
 
-theorem equiv : TuriMath.NewtonQuadrilateralTheorem.A.Statement ↔
-    TuriMath.NewtonQuadrilateralTheorem.B.Statement := by
+end TuriMath.NewtonQuadrilateralTheorem.Equiv
+
+namespace TuriMath.NewtonQuadrilateralTheorem
+
+open EuclideanGeometry
+open scoped Affine RealInnerProductSpace
+open TuriMath.NewtonQuadrilateralTheorem.Equiv
+open TuriMath.NewtonQuadrilateralTheorem.B (IsConvexQuad InsideSide TouchesSide Par orient cross)
+
+theorem equiv : A.Statement ↔
+    B.Statement := by
   constructor
   · intro hA
-    unfold TuriMath.NewtonQuadrilateralTheorem.B.Statement
+    unfold B.Statement
     intro A B C D P r hconv hr hi1 hi2 hi3 hi4 ht1 ht2 ht3 ht4 hnp E F
     have hc' : IsConvexQuad (g (f A)) (g (f B)) (g (f C)) (g (f D)) := by simpa using hconv
     obtain ⟨hnc, hX⟩ := diag_of_convex (f A) (f B) (f C) (f D) hc'
@@ -444,7 +453,7 @@ theorem equiv : TuriMath.NewtonQuadrilateralTheorem.A.Statement ↔
     simp only [E, F, cross, Prod.fst_sub, Prod.snd_sub]
     linear_combination this
   · intro hB
-    unfold TuriMath.NewtonQuadrilateralTheorem.A.Statement
+    unfold A.Statement
     rintro A B C D ⟨c, r⟩ hnc hX hr ht1 ht2 ht3 ht4 hnp
     have c1 := convex_of_diag A B C D hnc hX
     have c2 := conv_rot _ _ _ _ c1
@@ -473,9 +482,9 @@ theorem equiv : TuriMath.NewtonQuadrilateralTheorem.A.Statement ↔
       have hD0 : D 0 = A 0 + C 0 - B 0 := by linarith
       have hD1 : D 1 = A 1 + C 1 - B 1 := by linarith
       constructor
-      · simp only [TuriMath.NewtonQuadrilateralTheorem.B.Par, cross_g]
+      · simp only [Par, cross_g]
         rw [hD0, hD1]; ring
-      · simp only [TuriMath.NewtonQuadrilateralTheorem.B.Par, cross_g]
+      · simp only [Par, cross_g]
         rw [hD0, hD1]; ring
     show c ∈ line[ℝ, midpoint ℝ A C, midpoint ℝ B D]
     rw [line_iff _ _ _ hEF]
@@ -483,4 +492,4 @@ theorem equiv : TuriMath.NewtonQuadrilateralTheorem.A.Statement ↔
     simp only [midpoint0, midpoint1]
     linear_combination res
 
-end TuriMath.NewtonQuadrilateralTheorem.Equiv
+end TuriMath.NewtonQuadrilateralTheorem
