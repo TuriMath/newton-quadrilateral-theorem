@@ -2,3 +2,4 @@
 import Theorems.NewtonQuadrilateralTheorem.A
 import Theorems.NewtonQuadrilateralTheorem.B
 import Theorems.NewtonQuadrilateralTheorem.Equiv
+import Theorems.NewtonQuadrilateralTheorem.Proof

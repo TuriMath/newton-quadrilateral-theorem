@@ -1,0 +1,14 @@
+{
+  "slug": "NewtonQuadrilateralTheorem",
+  "issue": "TuriMath/newton-quadrilateral-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia, Newton's theorem (quadrilateral); Alsina & Nelsen, Charming Proofs, pp. 117-118",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Real.sqrt_sq", "Real.sq_sqrt", "sq_eq_sq₀"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Proved for the coordinate statement B and transported to A via equiv. Pitot's theorem from equal tangent lengths (touch points lie on the side segments), |orient X Y P| = r * |XY| with the quadrilateral's sign (P on inner side), then 4*cross(F-E,P-E) = sum of signed areas with alternating signs = 0. Hardest part was in the equivalence (inside-side from segment tangency), not here."
+}
