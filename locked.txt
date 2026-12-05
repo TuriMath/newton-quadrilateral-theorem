@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+e8a30a63f72437c75755482b60688dd028309a6a6b63723d6ac89b22d3c1afbd  Theorems/NewtonQuadrilateralTheorem/A.lean
+bafcf6aca574477ab1ff13ad5213e081ed874256f60f347272daa7236282d7ce  Theorems/NewtonQuadrilateralTheorem/B.lean
+79c91e24fd0de5b4efeb5b852ebf72763dc8e7b02fad8c056d4c9c76284d15de  Theorems/NewtonQuadrilateralTheorem/Equiv.lean
